@@ -1165,11 +1165,10 @@
             <textarea id="sender-message" name="message" rows="4" required placeholder="Write your message here..." class="w-full px-4 py-3 rounded-2xl subtle-surface text-sm focus:outline-none focus:border-[var(--accent)] resize-none"></textarea>
           </div>
           <div class="flex flex-wrap items-center gap-3 pt-1">
-            <button type="submit" id="send-msg-btn" class="accent-btn px-6 py-3 rounded-2xl text-sm font-semibold inline-flex items-center gap-2 magnetic-btn" data-cursor="SEND">
+            <button type="submit" id="send-msg-btn" class="accent-btn px-6 py-3 rounded-2xl text-sm font-semibold inline-flex items-center gap-2 magnetic-btn" data-cursor="GMAIL WEB">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
               <span>Send Message</span>
             </button>
-            <button type="button" id="mail-fallback-btn" class="px-4 py-3 rounded-2xl subtle-surface hover:border-[var(--accent)] text-xs font-semibold transition-all" data-cursor="GMAIL WEB">Open in Gmail Web</button>
           </div>
           <div id="form-feedback" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm font-medium"></div>
         </form>
@@ -1728,61 +1727,19 @@
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMsgPopup(); });
 
       if (contactForm && feedbackEl && sendBtn) {
-        contactForm.addEventListener('submit', async (e) => {
+        contactForm.addEventListener('submit', (e) => {
           e.preventDefault();
-          const name = document.getElementById('sender-name').value.trim();
-          const email = document.getElementById('sender-email').value.trim();
-          const subject = document.getElementById('sender-subject').value.trim();
-          const message = document.getElementById('sender-message').value.trim();
-          const webmailUrl = buildGmailWebUrl();
-          const btnLabel = sendBtn.querySelector('span');
-          sendBtn.disabled = true;
-          if (btnLabel) btnLabel.textContent = 'Sending...';
-          feedbackEl.classList.add('hidden');
-          try {
-            const res = await fetch('https://formsubmit.co/ajax/pirasanth.rameshkumar@gmail.com', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-              body: JSON.stringify({ name, email, _subject: subject, message, _template: 'table' })
-            });
-            const data = await res.json().catch(() => ({}));
-            if (!res.ok || (data && data.success === 'false')) {
-              throw new Error(data.message || 'Relay unavailable');
-            }
-            feedbackEl.textContent = 'Message sent successfully to pirasanth.rameshkumar@gmail.com! Thank you for reaching out.';
-            feedbackEl.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
-            feedbackEl.classList.remove('hidden');
-            showMsgPopup({
-              success: true,
-              title: 'Message Sent Successfully!',
-              text: 'Your message has been delivered to pirasanth.rameshkumar@gmail.com. Thank you for reaching out!'
-            });
-            contactForm.reset();
-          } catch (err) {
-            feedbackEl.innerHTML = 'Direct web relay unavailable right now — click <strong>Open in Gmail Web</strong> to send directly from your browser.';
-            feedbackEl.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-medium bg-violet-500/15 text-violet-300 border border-violet-500/30';
-            feedbackEl.classList.remove('hidden');
-            showMsgPopup({
-              success: false,
-              title: 'Send via Gmail Web',
-              text: 'Direct form delivery is temporarily unavailable. Click below to send your pre-filled message straight through Gmail in your browser.',
-              webmailUrl
-            });
-          } finally {
-            sendBtn.disabled = false;
-            if (btnLabel) btnLabel.textContent = 'Send Message';
-          }
-        });
-      }
-      if (mailFallbackBtn) {
-        mailFallbackBtn.addEventListener('click', () => {
           const webmailUrl = buildGmailWebUrl();
           window.open(webmailUrl, '_blank', 'noopener,noreferrer');
+          feedbackEl.textContent = 'Gmail Web opened with your message pre-filled! Just click Send there to complete it.';
+          feedbackEl.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+          feedbackEl.classList.remove('hidden');
           showMsgPopup({
             success: true,
             title: 'Gmail Web Opened!',
-            text: 'A new browser tab has opened to Gmail with your message pre-filled. Just click Send there to complete it.'
+            text: 'A new browser tab has opened to Gmail with your message pre-filled. Just click Send there to deliver it to pirasanth.rameshkumar@gmail.com.'
           });
+          contactForm.reset();
         });
       }
     });
