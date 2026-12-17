@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pirasanth Rameshkumar — System Analyst &amp; Software Developer Portfolio</title>
+  <meta name="description" content="Personal portfolio of Pirasanth Rameshkumar, BICT Undergraduate at University of Vavuniya &amp; System Analyst and Software Developer from Jaffna, Sri Lanka." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Space Grotesk & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #FAFAFA;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F4F4F5;
+      --text-primary: #09090B;
+      --text-secondary: #52525B;
+      --accent: #7C3AED;
+      --accent-hover: #6D28D9;
+      --accent-secondary: #5B21B6;
+      --accent-contrast: #FFFFFF;
+      --border-color: rgba(9, 9, 11, 0.08);
+      --border-strong: rgba(124, 58, 237, 0.35);
+      --spotlight: rgba(124, 58, 237, 0.08);
+      --dot-color: rgba(9, 9, 11, 0.14);
+      --dot-highlight: rgba(124, 58, 237, 0.45);
+      --aura-glow: rgba(124, 58, 237, 0.16);
+      --mesh-1: rgba(124, 58, 237, 0.10);
+      --mesh-2: rgba(56, 189, 248, 0.08);
+    }
+
+    html.dark {
+      --bg-primary: #09090B;
+      --bg-card: #111113;
+      --bg-subtle: #18181B;
+      --text-primary: #FAFAFA;
+      --text-secondary: #A1A1AA;
+      --accent: #A78BFA;
+      --accent-hover: #C4B5FD;
+      --accent-secondary: #7C3AED;
+      --accent-contrast: #09090B;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(167, 139, 250, 0.38);
+      --spotlight: rgba(167, 139, 250, 0.13);
+      --dot-color: rgba(255, 255, 255, 0.09);
+      --dot-highlight: rgba(167, 139, 250, 0.55);
+      --aura-glow: rgba(167, 139, 250, 0.22);
+      --mesh-1: rgba(167, 139, 250, 0.14);
+      --mesh-2: rgba(99, 102, 241, 0.10);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow-x: hidden;
+    }
+
+    /* Animated Aurora Mesh Background */
+    @keyframes auroraDrift {
+      0% { transform: translate(-50%, 0%) scale(1) rotate(0deg); }
+      33% { transform: translate(-46%, 6%) scale(1.08) rotate(3deg); }
+      66% { transform: translate(-54%, 3%) scale(0.96) rotate(-2deg); }
+      100% { transform: translate(-50%, 0%) scale(1) rotate(0deg); }
+    }
+
+    @keyframes auroraFloat2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-40px, 35px) scale(1.12); }
+    }
+
+    .micro-dot-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .micro-dot-spotlight {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: radial-gradient(var(--dot-highlight) 1.25px, transparent 1.25px);
+      background-size: 24px 24px;
+      -webkit-mask-image: radial-gradient(340px circle at var(--spot-x, 50vw) var(--spot-y, 35vh), #000 0%, transparent 75%);
+      mask-image: radial-gradient(340px circle at var(--spot-x, 50vw) var(--spot-y, 35vh), #000 0%, transparent 75%);
+    }
+
+    .ambient-top-glow {
+      position: fixed;
+      top: -190px;
+      left: 50%;
+      width: min(94vw, 1020px);
+      height: 460px;
+      background: radial-gradient(ellipse at center, var(--mesh-1) 0%, var(--mesh-2) 45%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(55px);
+      animation: auroraDrift 14s ease-in-out infinite;
+    }
+
+    .ambient-side-orb {
+      position: fixed;
+      bottom: -160px;
+      right: -100px;
+      width: 480px;
+      height: 480px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, var(--mesh-1) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(60px);
+      animation: auroraFloat2 18s ease-in-out infinite;
+    }
+
+    /* Animated Shimmer Gradient Text */
+    @keyframes textShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .shimmer-name {
+      background: linear-gradient(90deg, var(--accent) 0%, #c084fc 35%, #818cf8 65%, var(--accent) 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textShimmer 5.5s ease-in-out infinite;
+    }
+
+    /* Floating Portrait Ring */
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .portrait-orbit {
+      position: relative;
+      animation: gentleFloat 5s ease-in-out infinite;
+    }
+
+    .portrait-orbit::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      background: conic-gradient(from 0deg, transparent 0%, var(--accent) 30%, transparent 55%, var(--accent-secondary) 80%, transparent 100%);
+      animation: slowSpin 7s linear infinite;
+      z-index: 0;
+      opacity: 0.75;
+    }
+
+    /* Glass Navbar */
+    .glass-nav {
+      background-color: color-mix(in srgb, var(--bg-primary) 78%, transparent);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-pill-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 4px;
+      border-radius: 14px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+    }
+
+    #nav-sliding-pill {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      height: calc(100% - 8px);
+      border-radius: 10px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 2px 10px -2px rgba(0, 0, 0, 0.25);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                  width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.2s ease;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+    }
+
+    .nav-item {
+      position: relative;
+      z-index: 1;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+      color: var(--text-primary);
+    }
+
+    /* Bento Card with Spotlight + Subtle Border Glow */
+    .bento-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease,
+                  box-shadow 0.35s ease,
+                  background-color 0.35s ease;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .bento-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(520px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--spotlight), transparent 45%);
+      opacity: 0;
+      transition: opacity 0.32s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .bento-card:hover::before { opacity: 1; }
+    .bento-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 24px 52px -26px rgba(0, 0, 0, 0.52);
+    }
+
+    /* Magnetic Button Sheens */
+    .accent-btn {
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.22s ease,
+                  box-shadow 0.25s ease;
+    }
+
+    .accent-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .accent-btn:hover::after {
+      left: 140%;
+    }
+
+    .accent-btn:hover {
+      background-color: var(--accent-hover);
+      box-shadow: 0 12px 30px -8px color-mix(in srgb, var(--accent) 58%, transparent);
+    }
+
+    .accent-text { color: var(--accent); }
+    .muted-text { color: var(--text-secondary); }
+
+    .subtle-surface {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+    }
+
+    .portrait-aura {
+      background: radial-gradient(circle, var(--aura-glow) 0%, transparent 70%);
+      filter: blur(22px);
+    }
+
+    .project-preview-inner {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .project-card:hover .project-preview-inner {
+      transform: scale(1.06);
+    }
+
+    /* Project Filter Transition */
+    .project-card {
+      transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease,
+                  box-shadow 0.35s ease;
+    }
+
+    .project-card.filtering-out {
+      opacity: 0;
+      transform: scale(0.95) translateY(10px);
+    }
+
+    @media (pointer: fine) {
+      body.custom-cursor-active,
+      body.custom-cursor-active a,
+      body.custom-cursor-active button,
+      body.custom-cursor-active input,
+      body.custom-cursor-active textarea {
+        cursor: none !important;
+      }
+
+      #cursor-dot {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 7px;
+        height: 7px;
+        border-radius: 9999px;
+        background-color: var(--accent);
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+      }
+
+      #cursor-ring {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 34px;
+        height: 34px;
+        border-radius: 9999px;
+        border: 1.5px solid var(--accent);
+        background: transparent !important;
+        pointer-events: none;
+        z-index: 9998;
+        transform: translate(-50%, -50%);
+        opacity: 0.72;
+        transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                    height 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                    opacity 0.25s ease;
+      }
+
+      #cursor-ring.hovered { width: 50px; height: 50px; opacity: 0.95; }
+
+      #cursor-label {
+        position: fixed;
+        top: 0;
+        left: 0;
+        padding: 3px 9px;
+        border-radius: 9999px;
+        background-color: var(--accent);
+        color: var(--accent-contrast);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0;
+        transform: translate(18px, 18px) scale(0.92);
+        transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        white-space: nowrap;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      #cursor-label.visible { opacity: 1; transform: translate(18px, 18px) scale(1); }
+    }
+
+    @media (pointer: coarse) {
+      #cursor-dot, #cursor-ring, #cursor-label { display: none !important; }
+    }
+
+    .click-ripple {
+      position: fixed;
+      border-radius: 9999px;
+      border: 1.5px solid var(--accent);
+      pointer-events: none;
+      z-index: 9997;
+      width: 16px;
+      height: 16px;
+      transform: translate(-50%, -50%) scale(0.6);
+      animation: rippleExpand 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes rippleExpand {
+      to { transform: translate(-50%, -50%) scale(4.4); opacity: 0; }
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 30s linear infinite;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+
+    /* Blur-to-Focus Spring Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px) scale(0.985);
+      filter: blur(6px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0px);
+    }
+
+    .stagger-1 { transition-delay: 80ms; }
+    .stagger-2 { transition-delay: 160ms; }
+    .stagger-3 { transition-delay: 240ms; }
+
+    /* Skill Bar Shimmer */
+    @keyframes barGlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    .skill-fill {
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-secondary), var(--accent), #c084fc, var(--accent-secondary));
+      background-size: 200% 100%;
+      transition: width 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: barGlow 4s linear infinite;
+    }
+
+    /* Modal Spring Entrance */
+    @keyframes modalPop {
+      0% { opacity: 0; transform: scale(0.94) translateY(14px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-panel-animate {
+      animation: modalPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @page { size: A4 portrait; margin: 12mm; }
+    @media print {
+      html, body {
+        background: #FFFFFF !important;
+        color: #09090B !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      body > *:not(#cv-modal) { display: none !important; }
+      #cv-modal {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        height: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #FFFFFF !important;
+        backdrop-filter: none !important;
+      }
+      #cv-modal > div {
+        display: block !important;
+        max-width: 100% !important;
+        max-height: none !important;
+        overflow: visible !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: #FFFFFF !important;
+        animation: none !important;
+      }
+      #cv-modal-header { display: none !important; }
+      #cv-printable {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        background: #FFFFFF !important;
+        color: #09090B !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
+      .marquee-track, .portrait-orbit, .portrait-orbit::before, .ambient-top-glow, .ambient-side-orb { animation: none !important; }
+      .shimmer-name { -webkit-text-fill-color: var(--accent) !important; background: none !important; }
+      #cursor-dot, #cursor-ring, #cursor-label, .micro-dot-spotlight { display: none !important; }
+      body.custom-cursor-active,
+      body.custom-cursor-active a,
+      body.custom-cursor-active button,
+      body.custom-cursor-active input,
+      body.custom-cursor-active textarea { cursor: auto !important; }
+    }
+  </style>
+</head>
+<body class="custom-cursor-active antialiased selection:bg-violet-500/25">
+
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[2.5px] z-[60]" style="width: 0%; background: linear-gradient(90deg, var(--accent-secondary), var(--accent), #c084fc);"></div>
+
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+  <div id="cursor-label" aria-hidden="true">EXPLORE</div>
+
+  <div class="micro-dot-grid" aria-hidden="true"></div>
+  <div class="micro-dot-spotlight" aria-hidden="true"></div>
+  <div class="ambient-top-glow" aria-hidden="true"></div>
+  <div class="ambient-side-orb" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="glass-nav sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-2.5 group shrink-0" data-cursor="HOME">
+        <div class="w-9 h-9 rounded-xl accent-btn flex items-center justify-center font-display font-bold text-sm tracking-tight shadow-sm">PR</div>
+        <div class="leading-tight">
+          <span class="font-display font-bold text-sm sm:text-base tracking-tight block">Pirasanth Rameshkumar</span>
+          <span class="font-mono text-[10px] muted-text uppercase tracking-widest hidden sm:block">System Analyst &amp; Developer</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden md:block">
+        <div class="nav-pill-container" id="nav-pill-container">
+          <div id="nav-sliding-pill" aria-hidden="true"></div>
+          <a href="#about" class="nav-item" data-section="about" data-cursor="ABOUT">About</a>
+          <a href="#education" class="nav-item" data-section="education" data-cursor="ACADEMICS">Education</a>
+          <a href="#skills" class="nav-item" data-section="skills" data-cursor="STACK">Skills</a>
+          <a href="#projects" class="nav-item" data-section="projects" data-cursor="WORK">Projects</a>
+          <a href="#experience" class="nav-item" data-section="experience" data-cursor="JOURNEY">Experience</a>
+          <a href="#contact" class="nav-item" data-section="contact" data-cursor="CONNECT">Contact</a>
+        </div>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="p-2.5 rounded-xl subtle-surface hover:border-[var(--accent)] transition-all" data-cursor="THEME">
+          <svg id="sun-icon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg id="moon-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" data-open-cv class="accent-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2" data-cursor="PDF CV">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span>Download CV</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-24 space-y-20">
+
+    <!-- 1. HERO -->
+    <section id="home" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <div class="lg:col-span-8 bento-card rounded-3xl p-7 sm:p-10 flex flex-col justify-between reveal active">
+        <div class="space-y-5 relative z-10">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full subtle-surface text-xs font-mono font-medium">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span>Open to Software &amp; Analyst Internships</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full subtle-surface text-xs font-mono muted-text">
+              <span>Jaffna, Sri Lanka</span>
+              <span>•</span>
+              <span id="sl-clock" class="accent-text font-semibold">--:-- SLST</span>
+            </span>
+          </div>
+
+          <div class="space-y-2">
+            <p class="font-mono text-xs sm:text-sm accent-text uppercase tracking-widest font-semibold">Hello, I'm</p>
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06]">
+              Pirasanth <span class="shimmer-name">Rameshkumar</span>
+            </h1>
+            <div class="h-8 flex items-center">
+              <span id="typewriter-text" class="font-mono text-base sm:text-xl font-semibold muted-text">System Analyst &amp; Software Developer</span>
+              <span class="inline-block w-0.5 h-5 ml-1 bg-[var(--accent)] animate-pulse" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <p class="muted-text text-sm sm:text-base leading-relaxed max-w-2xl">
+            BICT Honours Undergraduate at the <strong class="text-[var(--text-primary)]">University of Vavuniya</strong> and alumnus of <strong class="text-[var(--text-primary)]">Jaffna Central College</strong>. I bridge structured <strong class="text-[var(--text-primary)]">System Analysis &amp; Design (SAD)</strong>—UML modelling, requirements engineering, and workflow architecture—with clean, responsive web development.
+          </p>
+        </div>
+
+        <div class="pt-8 mt-6 border-t border-[var(--border-color)] flex flex-wrap items-center gap-3 relative z-10">
+          <a href="#projects" class="accent-btn px-5 py-3 rounded-2xl text-sm font-semibold inline-flex items-center gap-2 magnetic-btn" data-cursor="PROJECTS">
+            <span>Explore My Projects</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+          <button type="button" data-open-cv class="px-5 py-3 rounded-2xl subtle-surface hover:border-[var(--accent)] text-sm font-semibold inline-flex items-center gap-2 transition-all magnetic-btn" data-cursor="VIEW CV">
+            <svg class="w-4 h-4 accent-text" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span>View &amp; Download CV</span>
+          </button>
+          <a href="https://github.com/mrx47024-arch" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" class="p-3 rounded-2xl subtle-surface hover:border-[var(--accent)] transition-all magnetic-btn" data-cursor="GITHUB">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/pirasanth-rameskumar-3b3250365" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" class="p-3 rounded-2xl subtle-surface hover:border-[var(--accent)] transition-all magnetic-btn" data-cursor="LINKEDIN">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 bento-card rounded-3xl p-7 flex flex-col items-center justify-between text-center reveal stagger-1 active">
+        <div class="w-full flex items-center justify-between text-xs font-mono muted-text relative z-10">
+          <span>ID: UoV / BICT</span>
+          <span class="accent-text font-semibold">● ACTIVE</span>
+        </div>
+
+        <div class="relative my-6 flex items-center justify-center z-10 group">
+          <div class="portrait-aura w-48 h-48 rounded-full absolute pointer-events-none transition-transform duration-500 group-hover:scale-110"></div>
+          <div class="portrait-orbit rounded-full p-1">
+            <div class="w-40 h-40 rounded-full overflow-hidden border border-[var(--border-strong)] ring-4 ring-[var(--bg-subtle)] shadow-2xl relative z-10 bg-[var(--bg-subtle)]">
+              <img
+                src="./assets/profile.png"
+                onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect width=%22200%22 height=%22200%22 fill=%22%2318181b%22/%3E%3Ctext x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a78bfa%22 font-family=%22sans-serif%22 font-size=%2256%22 font-weight=%22bold%22%3EPR%3C/text%3E%3C/svg%3E';"
+                alt="Pirasanth Rameshkumar"
+                class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="w-full grid grid-cols-3 gap-2 pt-4 border-t border-[var(--border-color)] relative z-10">
+          <div class="p-2.5 rounded-2xl subtle-surface">
+            <div class="font-display font-bold text-lg accent-text counter" data-target="3" data-prefix="0">03</div>
+            <div class="text-[11px] muted-text font-medium">Projects</div>
+          </div>
+          <div class="p-2.5 rounded-2xl subtle-surface">
+            <div class="font-display font-bold text-lg accent-text">UML</div>
+            <div class="text-[11px] muted-text font-medium">&amp; Wireframes</div>
+          </div>
+          <div class="p-2.5 rounded-2xl subtle-surface">
+            <div class="font-display font-bold text-lg accent-text counter" data-target="100" data-suffix="%">100%</div>
+            <div class="text-[11px] muted-text font-medium">Responsive</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="bento-card rounded-2xl py-3.5 overflow-hidden reveal">
+      <div class="marquee-track flex items-center gap-8 font-mono text-xs uppercase tracking-widest muted-text relative z-10">
+        <span>✦ System Analysis &amp; Design</span>
+        <span class="accent-text">✦ UML Use-Case &amp; Activity Diagrams</span>
+        <span>✦ Requirements Engineering</span>
+        <span class="accent-text">✦ HTML5 / CSS3 / JavaScript</span>
+        <span>✦ Tailwind CSS</span>
+        <span class="accent-text">✦ Figma Wireframing &amp; Prototyping</span>
+        <span>✦ C# &amp; SQL Databases</span>
+        <span class="accent-text">✦ Arduino &amp; Sensor Prototyping</span>
+        <span>✦ System Analysis &amp; Design</span>
+        <span class="accent-text">✦ UML Use-Case &amp; Activity Diagrams</span>
+        <span>✦ Requirements Engineering</span>
+        <span class="accent-text">✦ HTML5 / CSS3 / JavaScript</span>
+        <span>✦ Tailwind CSS</span>
+        <span class="accent-text">✦ Figma Wireframing &amp; Prototyping</span>
+        <span>✦ C# &amp; SQL Databases</span>
+        <span class="accent-text">✦ Arduino &amp; Sensor Prototyping</span>
+      </div>
+    </div>
+
+    <!-- 2. ABOUT -->
+    <section id="about" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 bento-card rounded-3xl p-7 sm:p-9 space-y-4 reveal stagger-1">
+        <div class="flex items-center gap-2 font-mono text-xs accent-text uppercase tracking-widest font-semibold relative z-10">
+          <span>01 // About Me</span>
+        </div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight relative z-10">
+          Designing Systems with Clarity, Purpose &amp; Precision
+        </h2>
+        <p class="muted-text text-sm sm:text-base leading-relaxed relative z-10">
+          Growing up in <strong class="text-[var(--text-primary)]">Jaffna, Sri Lanka</strong> and pursuing my undergraduate degree at the <strong class="text-[var(--text-primary)]">University of Vavuniya</strong>, I developed a deep appreciation for structured problem-solving. Rather than jumping straight into code, I believe resilient software starts with understanding stakeholders, defining clear functional and non-functional requirements, and modelling user journeys accurately.
+        </p>
+        <p class="muted-text text-sm sm:text-base leading-relaxed relative z-10">
+          Through hands-on work in <strong class="text-[var(--text-primary)]">System Analysis &amp; Design</strong>, modern frontend engineering, and hardware prototyping, I translate real-world operational challenges into clean interfaces, documented architectures, and maintainable repositories.
+        </p>
+      </div>
+
+      <div class="lg:col-span-5 bento-card rounded-3xl p-7 sm:p-9 flex flex-col justify-between space-y-6 reveal stagger-2">
+        <div class="space-y-3 relative z-10">
+          <div class="font-mono text-xs accent-text uppercase tracking-widest font-semibold">Career Objective &amp; Interests</div>
+          <h3 class="font-display text-xl font-bold">Bridging Business Analysis &amp; Software Engineering</h3>
+          <p class="muted-text text-sm leading-relaxed">
+            Seeking an internship or junior role in <strong class="text-[var(--text-primary)]">Business/System Analysis, UI/UX Engineering, or Full-Stack Web Development</strong> where I can contribute to user-centered digital products.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 relative z-10">
+          <span class="px-3 py-1.5 rounded-xl subtle-surface text-xs font-medium">System Modelling</span>
+          <span class="px-3 py-1.5 rounded-xl subtle-surface text-xs font-medium">Frontend Architecture</span>
+          <span class="px-3 py-1.5 rounded-xl subtle-surface text-xs font-medium">Database Design</span>
+          <span class="px-3 py-1.5 rounded-xl subtle-surface text-xs font-medium">UI/UX Wireframing</span>
+          <span class="px-3 py-1.5 rounded-xl subtle-surface text-xs font-medium">Embedded Prototyping</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EDUCATION -->
+    <section id="education" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 reveal">
+        <div>
+          <span class="font-mono text-xs accent-text uppercase tracking-widest font-semibold">02 // Academic Foundation</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight mt-1">Education &amp; Focus Areas</h2>
+        </div>
+        <span class="font-mono text-xs muted-text">Jaffna &amp; Vavuniya, Sri Lanka</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bento-card rounded-3xl p-7 sm:p-8 space-y-4 reveal stagger-1">
+          <div class="flex items-start justify-between gap-4 relative z-10">
+            <div class="p-3 rounded-2xl subtle-surface accent-text">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+            </div>
+            <span class="px-3 py-1 rounded-full subtle-surface font-mono text-xs accent-text font-semibold">Current Undergraduate</span>
+          </div>
+          <div class="relative z-10">
+            <h3 class="font-display text-xl font-bold">University of Vavuniya</h3>
+            <p class="text-sm font-medium muted-text mt-0.5">Faculty of Technological Studies • BICT Honours Undergraduate</p>
+          </div>
+          <p class="text-sm muted-text leading-relaxed relative z-10">
+            Focusing on software engineering lifecycle methodologies, structured system analysis, database management, and modern web technologies.
+          </p>
+          <div class="pt-3 border-t border-[var(--border-color)] relative z-10">
+            <p class="font-mono text-[11px] uppercase tracking-wider muted-text mb-2">Core Focus Areas</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-lg subtle-surface text-xs">System Analysis &amp; Design</span>
+              <span class="px-2.5 py-1 rounded-lg subtle-surface text-xs">Web Technologies</span>
+              <span class="px-2.5 py-1 rounded-lg subtle-surface text-xs">Database Systems</span>
+              <span class="px-2.5 py-1 rounded-lg subtle-surface text-xs">Object-Oriented Programming</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-card rounded-3xl p-7 sm:p-8 space-y-4 reveal stagger-2">
+          <div class="flex items-start justify-between gap-4 relative z-10">
+            <div class="p-3 rounded-2xl subtle-surface accent-text">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+            </div>
+            <span class="px-3 py-1 rounded-full subtle-surface font-mono text-xs muted-text font-semibold">Higher Secondary</span>
+          </div>
+          <div class="relative z-10">
+            <h3 class="font-display text-xl font-bold">Jaffna Central College</h3>
+            <p class="text-sm font-medium muted-text mt-0.5">Jaffna, Sri Lanka • G.C.E. Advanced Level</p>
+          </div>
+          <p class="text-sm muted-text leading-relaxed relative z-10">
+            Completed higher secondary education at one of Jaffna's premier historic institutions, building strong analytical reasoning, leadership discipline, and teamwork skills.
+          </p>
+          <div class="pt-3 border-t border-[var(--border-color)] relative z-10">
+            <p class="font-mono text-[11px] uppercase tracking-wider muted-text mb-2">Highlights</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-lg subtle-surface text-xs">ICT &amp; Analytical Studies</span>
+              <span class="px-2.5 py-1 rounded-lg subtle-surface text-xs">Student Leadership</span>
+              <span class="px-2.5 py-1 rounded-lg subtle-surface text-xs">Inter-School Tech &amp; Quiz Clubs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SKILLS -->
+    <section id="skills" class="space-y-6">
+      <div class="reveal">
+        <span class="font-mono text-xs accent-text uppercase tracking-widest font-semibold">03 // Capabilities</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight mt-1">Technical &amp; Professional Skills</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bento-card rounded-3xl p-7 sm:p-8 space-y-5 reveal stagger-1">
+          <h3 class="font-display text-lg font-bold flex items-center gap-2 relative z-10">
+            <span class="w-2 h-2 rounded-full bg-[var(--accent)]"></span>
+            <span>Technical &amp; Architecture Stack</span>
+          </h3>
+          <div class="space-y-4 relative z-10">
+            <div>
+              <div class="flex justify-between text-xs sm:text-sm font-medium mb-1.5">
+                <span>System Analysis &amp; UML Modelling (Use-Case, Activity, ERD)</span>
+                <span class="font-mono accent-text">92%</span>
+              </div>
+              <div class="h-2 rounded-full subtle-surface overflow-hidden"><div class="skill-fill h-full rounded-full" data-width="92%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs sm:text-sm font-medium mb-1.5">
+                <span>HTML5, CSS3 &amp; Tailwind CSS Responsive UI</span>
+                <span class="font-mono accent-text">90%</span>
+              </div>
+              <div class="h-2 rounded-full subtle-surface overflow-hidden"><div class="skill-fill h-full rounded-full" data-width="90%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs sm:text-sm font-medium mb-1.5">
+                <span>JavaScript (ES6+) &amp; Interactive DOM Engineering</span>
+                <span class="font-mono accent-text">84%</span>
+              </div>
+              <div class="h-2 rounded-full subtle-surface overflow-hidden"><div class="skill-fill h-full rounded-full" data-width="84%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs sm:text-sm font-medium mb-1.5">
+                <span>Wireframing, Site Maps &amp; UX Prototyping (Figma / Canva)</span>
+                <span class="font-mono accent-text">88%</span>
+              </div>
+              <div class="h-2 rounded-full subtle-surface overflow-hidden"><div class="skill-fill h-full rounded-full" data-width="88%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs sm:text-sm font-medium mb-1.5">
+                <span>Git, GitHub Version Control &amp; Static Cloud Deployment</span>
+                <span class="font-mono accent-text">86%</span>
+              </div>
+              <div class="h-2 rounded-full subtle-surface overflow-hidden"><div class="skill-fill h-full rounded-full" data-width="86%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bento-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between space-y-6 reveal stagger-2">
+          <div class="space-y-4 relative z-10">
+            <h3 class="font-display text-lg font-bold flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[var(--accent)]"></span>
+              <span>Soft Skills &amp; Core Strengths</span>
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-2xl subtle-surface">
+                <div class="font-semibold text-sm">Analytical Thinking</div>
+                <p class="text-xs muted-text mt-1">Decomposing complex workflows into clear requirements.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl subtle-surface">
+                <div class="font-semibold text-sm">Technical Documentation</div>
+                <p class="text-xs muted-text mt-1">Writing structured design specs, test plans &amp; reports.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl subtle-surface">
+                <div class="font-semibold text-sm">Team Collaboration</div>
+                <p class="text-xs muted-text mt-1">Agile sprint coordination and peer code reviews.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl subtle-surface">
+                <div class="font-semibold text-sm">Adaptability</div>
+                <p class="text-xs muted-text mt-1">Rapidly mastering modern frameworks and design trends.</p>
+              </div>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-[var(--border-color)] relative z-10">
+            <p class="font-mono text-[11px] uppercase tracking-wider muted-text mb-2.5">Daily Workflow Tools</p>
+            <div class="flex flex-wrap gap-2 text-xs font-mono">
+              <span class="px-2.5 py-1 rounded-lg subtle-surface">VS Code</span>
+              <span class="px-2.5 py-1 rounded-lg subtle-surface">GitHub</span>
+              <span class="px-2.5 py-1 rounded-lg subtle-surface">Figma</span>
+              <span class="px-2.5 py-1 rounded-lg subtle-surface">Draw.io / StarUML</span>
+              <span class="px-2.5 py-1 rounded-lg subtle-surface">Chrome DevTools</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PROJECTS (3 Projects Only) -->
+    <section id="projects" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 reveal">
+        <div>
+          <span class="font-mono text-xs accent-text uppercase tracking-widest font-semibold">04 // Featured Work</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight mt-1">Selected Projects</h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="project-filters">
+          <button type="button" data-filter="all" class="filter-btn accent-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold" data-cursor="FILTER">All (03)</button>
+          <button type="button" data-filter="system" class="filter-btn subtle-surface px-3.5 py-1.5 rounded-xl text-xs font-semibold hover:border-[var(--accent)] transition-colors" data-cursor="FILTER">Management Systems</button>
+          <button type="button" data-filter="sad" class="filter-btn subtle-surface px-3.5 py-1.5 rounded-xl text-xs font-semibold hover:border-[var(--accent)] transition-colors" data-cursor="FILTER">UI/UX &amp; Wireframes</button>
+          <button type="button" data-filter="hardware" class="filter-btn subtle-surface px-3.5 py-1.5 rounded-xl text-xs font-semibold hover:border-[var(--accent)] transition-colors" data-cursor="FILTER">Hardware &amp; IoT</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="projects-grid">
+        <!-- Project 1: Intern Matching System -->
+        <article class="project-card bento-card rounded-3xl p-6 flex flex-col justify-between space-y-5 reveal stagger-1" data-category="system">
+          <div class="space-y-4 relative z-10">
+            <button type="button" data-case-study="0" data-cursor="PLAY DEMO" aria-label="Play Intern Matching System Video Demo" class="w-full h-40 rounded-2xl subtle-surface overflow-hidden relative group text-left block focus:outline-none focus:ring-2 focus:ring-[var(--accent)]">
+              <video muted loop playsinline preload="metadata" class="project-preview-inner w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity duration-300" onmouseenter="this.play()" onmouseleave="this.pause()">
+                <source src="./assets/intern-matching-demo.mp4" type="video/mp4" />
+              </video>
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/10 p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-lg bg-[var(--accent)] text-[var(--accent-contrast)] font-mono text-[10px] font-bold">C# • VIDEO DEMO</span>
+                  <span class="font-mono text-[11px] text-white/90">2025</span>
+                </div>
+                <div class="flex items-end justify-between gap-2">
+                  <div class="space-y-0.5">
+                    <div class="font-mono text-[10px] text-violet-300">3 Dashboards • SQL Filtering</div>
+                    <div class="font-display font-bold text-sm text-white">Intern Matching Demo</div>
+                  </div>
+                  <div class="w-9 h-9 rounded-full bg-[var(--accent)] text-[var(--accent-contrast)] flex items-center justify-center shadow-lg shrink-0 group-hover:scale-110 transition-transform">
+                    <svg class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  </div>
+                </div>
+              </div>
+            </button>
+            <div class="space-y-2">
+              <h3 class="font-display text-lg font-bold">Intern Matching System (C# &amp; Database)</h3>
+              <p class="text-xs sm:text-sm muted-text leading-relaxed">
+                <strong class="text-[var(--text-primary)]">Problem:</strong> University students often waste time manually sending CVs to dozens of employers without knowing whether they meet specific GPA, degree, or skill criteria.
+              </p>
+              <p class="text-xs sm:text-sm muted-text leading-relaxed">
+                <strong class="text-[var(--text-primary)]">Contribution:</strong> Built a three-dashboard role-based application (<strong>Student</strong>, <strong>Employer</strong>, and <strong>University Administrator</strong>) backed by a relational database. Students enter degree, GPA, skills, and certified languages; employers post requirements and GPA ranges; administrators filter and shortlist eligible candidates directly.
+              </p>
+            </div>
+          </div>
+          <div class="space-y-4 pt-3 border-t border-[var(--border-color)] relative z-10">
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+              <span class="px-2 py-0.5 rounded subtle-surface">C#</span>
+              <span class="px-2 py-0.5 rounded subtle-surface">SQL Database</span>
+              <span class="px-2 py-0.5 rounded subtle-surface">3-Role RBAC</span>
+              <span class="px-2 py-0.5 rounded subtle-surface">Demo Video</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <button type="button" data-case-study="0" class="accent-btn px-3.5 py-2 rounded-xl text-xs font-semibold flex-1 text-center" data-cursor="DEMO">View Demo &amp; Case Study</button>
+              <span class="px-2.5 py-2 rounded-xl subtle-surface font-mono text-[10px] muted-text shrink-0" title="Source code was lost in a file deletion; archived demonstration video available.">Video Only</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: UniCycle -->
+        <article class="project-card bento-card rounded-3xl p-6 flex flex-col justify-between space-y-5 reveal stagger-2" data-category="sad">
+          <div class="space-y-4 relative z-10">
+            <button type="button" data-case-study="1" data-cursor="PLAY DEMO" aria-label="Play UniCycle Prototype Video Demo" class="w-full h-40 rounded-2xl subtle-surface overflow-hidden relative group text-left block focus:outline-none focus:ring-2 focus:ring-[var(--accent)]">
+              <video muted loop playsinline preload="metadata" class="project-preview-inner w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity duration-300" onmouseenter="this.play()" onmouseleave="this.pause()">
+                <source src="./assets/unicycle-demo.mp4" type="video/mp4" />
+              </video>
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/10 p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-lg bg-[var(--accent)] text-[var(--accent-contrast)] font-mono text-[10px] font-bold">UI/UX • VIDEO DEMO</span>
+                  <span class="font-mono text-[11px] text-white/90">2026</span>
+                </div>
+                <div class="flex items-end justify-between gap-2">
+                  <div class="space-y-0.5">
+                    <div class="font-mono text-[10px] text-violet-300">Figma Wireframe • QR Unlock</div>
+                    <div class="font-display font-bold text-sm text-white">UniCycle Demo Video</div>
+                  </div>
+                  <div class="w-9 h-9 rounded-full bg-[var(--accent)] text-[var(--accent-contrast)] flex items-center justify-center shadow-lg shrink-0 group-hover:scale-110 transition-transform">
+                    <svg class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  </div>
+                </div>
+              </div>
+            </button>
+            <div class="space-y-2">
+              <h3 class="font-display text-lg font-bold">UniCycle — Campus Smart Bike-Sharing App</h3>
+              <p class="text-xs sm:text-sm muted-text leading-relaxed">
+                <strong class="text-[var(--text-primary)]">Problem:</strong> Faculties across the campus are spread far apart, making walking between the main entrance and lecture halls time-consuming for students.
+              </p>
+              <p class="text-xs sm:text-sm muted-text leading-relaxed">
+                <strong class="text-[var(--text-primary)]">Contribution:</strong> Designed the interactive Figma wireframe prototype supporting trackable cycles at the main entrance—students scan a bike&rsquo;s QR code to unlock, ride to their faculty, park at the nearest student zone, and tap <em>End Ride</em> to finish.
+              </p>
+            </div>
+          </div>
+          <div class="space-y-4 pt-3 border-t border-[var(--border-color)] relative z-10">
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+              <span class="px-2 py-0.5 rounded subtle-surface">Figma</span>
+              <span class="px-2 py-0.5 rounded subtle-surface">Wireframing</span>
+              <span class="px-2 py-0.5 rounded subtle-surface">UI/UX Prototype</span>
+              <span class="px-2 py-0.5 rounded subtle-surface">QR Workflow</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <button type="button" data-case-study="1" class="accent-btn px-3.5 py-2 rounded-xl text-xs font-semibold flex-1 text-center" data-cursor="DEMO">View Demo &amp; Case Study</button>
+              <a href="https://github.com/mrx47024-arch" target="_blank" rel="noopener noreferrer" aria-label="View Source on GitHub" class="p-2 rounded-xl subtle-surface hover:border-[var(--accent)] transition-colors" data-cursor="CODE">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: Automated Waste Segregation System -->
+        <article class="project-card bento-card rounded-3xl p-6 flex flex-col justify-between space-y-5 reveal stagger-3" data-category="hardware">
+          <div class="space-y-4 relative z-10">
+            <button type="button" data-case-study="2" data-cursor="VIEW PHOTOS" aria-label="View Automated Waste Segregation System Prototype Photos" class="w-full h-40 rounded-2xl subtle-surface overflow-hidden relative group text-left block focus:outline-none focus:ring-2 focus:ring-[var(--accent)]">
+              <img src="./assets/waste-segregation-prototype.jpg" alt="Automated Waste Segregation System Prototype" class="project-preview-inner w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-300" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/10 p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-lg bg-[var(--accent)] text-[var(--accent-contrast)] font-mono text-[10px] font-bold">ARDUINO • EXHIBITION</span>
+                  <span class="font-mono text-[11px] text-white/90">3 Photos</span>
+                </div>
+                <div class="flex items-end justify-between gap-2">
+                  <div class="space-y-0.5">
+                    <div class="font-mono text-[10px] text-violet-300">IR • Metal • Wet Sensors</div>
+                    <div class="font-display font-bold text-sm text-white">Waste Segregation Prototype</div>
+                  </div>
+                  <div class="w-9 h-9 rounded-full bg-[var(--accent)] text-[var(--accent-contrast)] flex items-center justify-center shadow-lg shrink-0 group-hover:scale-110 transition-transform">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                  </div>
+                </div>
+              </div>
+            </button>
+            <div class="space-y-2">
+              <h3 class="font-display text-lg font-bold">Automated Waste Segregation System</h3>
+              <p class="text-xs sm:text-sm muted-text leading-relaxed">
+                <strong class="text-[var(--text-primary)]">Problem:</strong> At university canteens and public places, people routinely dispose of paper, wet waste, and metal tin cans together without separating them.
+              </p>
+              <p class="text-xs sm:text-sm muted-text leading-relaxed">
+                <strong class="text-[var(--text-primary)]">Contribution:</strong> Built an exhibition hardware prototype with my team using an <strong>IR sensor</strong>, <strong>metal detector</strong>, and <strong>wet-waste moisture sensor</strong>. Once classified, a bottom servo rotates the right bin into place and an upper servo opens the drop flap automatically.
+              </p>
+            </div>
+          </div>
+          <div class="space-y-4 pt-3 border-t border-[var(--border-color)] relative z-10">
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+              <span class="px-2 py-0.5 rounded subtle-surface">Arduino / C++</span>
+              <span class="px-2 py-0.5 rounded subtle-surface">IR &amp; Metal Sensors</span>
+              <span class="px-2 py-0.5 rounded subtle-surface">Servo Automation</span>
+              <span class="px-2 py-0.5 rounded subtle-surface">Team Exhibition</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <button type="button" data-case-study="2" class="accent-btn px-3.5 py-2 rounded-xl text-xs font-semibold flex-1 text-center" data-cursor="PHOTOS">View Photos &amp; Case Study</button>
+              <span class="px-2.5 py-2 rounded-xl subtle-surface font-mono text-[10px] muted-text shrink-0">Prototype</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. EXPERIENCE -->
+    <section id="experience" class="space-y-6">
+      <div class="reveal">
+        <span class="font-mono text-xs accent-text uppercase tracking-widest font-semibold">05 // Leadership &amp; Involvement</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight mt-1">Experience &amp; Campus Activities</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bento-card rounded-3xl p-6 space-y-3 reveal stagger-1">
+          <span class="font-mono text-xs accent-text relative z-10">2025 – Present</span>
+          <h3 class="font-display text-lg font-bold relative z-10">Software Developer &amp; System Analyst</h3>
+          <p class="text-xs font-medium muted-text relative z-10">University of Vavuniya • Faculty of Technological Studies</p>
+          <p class="text-xs sm:text-sm muted-text leading-relaxed relative z-10">
+            Designing software architectures, conducting peer usability reviews, and building responsive web applications hosted on GitHub.
+          </p>
+        </div>
+        <div class="bento-card rounded-3xl p-6 space-y-3 reveal stagger-2">
+          <span class="font-mono text-xs accent-text relative z-10">2024 – Present</span>
+          <h3 class="font-display text-lg font-bold relative z-10">ICT Society &amp; Hackathon Participant</h3>
+          <p class="text-xs font-medium muted-text relative z-10">University Tech Community</p>
+          <p class="text-xs sm:text-sm muted-text leading-relaxed relative z-10">
+            Participating in inter-university coding challenges, UI/UX design sprints, and collaborative problem-solving workshops.
+          </p>
+        </div>
+        <div class="bento-card rounded-3xl p-6 space-y-3 reveal stagger-3">
+          <span class="font-mono text-xs accent-text relative z-10">2020 – 2023</span>
+          <h3 class="font-display text-lg font-bold relative z-10">Senior Prefect &amp; Club Organizer</h3>
+          <p class="text-xs font-medium muted-text relative z-10">Jaffna Central College</p>
+          <p class="text-xs sm:text-sm muted-text leading-relaxed relative z-10">
+            Led student coordination, school-wide academic events, and peer mentoring initiatives with strong communication discipline.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT -->
+    <section id="contact" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-5 bento-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between space-y-6 reveal stagger-1">
+        <div class="space-y-3 relative z-10">
+          <span class="font-mono text-xs accent-text uppercase tracking-widest font-semibold">06 // Get In Touch</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">Let's Build Something Meaningful</h2>
+          <p class="text-sm muted-text leading-relaxed">
+            Whether you are hiring for a software or analyst internship, exploring a project collaboration, or just want to connect, feel free to reach out directly.
+          </p>
+        </div>
+        <div class="space-y-3 relative z-10">
+          <div class="p-3.5 rounded-2xl subtle-surface flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="p-2 rounded-xl bg-[var(--accent)] text-[var(--accent-contrast)] shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </div>
+              <div class="truncate">
+                <div class="text-[11px] font-mono muted-text">Email</div>
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=pirasanth.rameshkumar@gmail.com" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-semibold hover:underline truncate block" data-cursor="GMAIL WEB">pirasanth.rameshkumar@gmail.com</a>
+              </div>
+            </div>
+            <button type="button" id="copy-email-btn" class="px-2.5 py-1.5 rounded-lg subtle-surface hover:border-[var(--accent)] text-[11px] font-mono shrink-0" data-cursor="COPY">Copy</button>
+          </div>
+
+          <a href="https://www.linkedin.com/in/pirasanth-rameskumar-3b3250365" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-2xl subtle-surface hover:border-[var(--accent)] flex items-center justify-between transition-all" data-cursor="LINKEDIN">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="p-2 rounded-xl bg-[var(--accent)] text-[var(--accent-contrast)] shrink-0">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="text-[11px] font-mono muted-text">LinkedIn</div>
+                <div class="text-xs sm:text-sm font-semibold truncate">linkedin.com/in/pirasanth-rameskumar-3b3250365</div>
+              </div>
+            </div>
+            <svg class="w-4 h-4 muted-text shrink-0 ml-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+
+          <a href="https://github.com/mrx47024-arch" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-2xl subtle-surface hover:border-[var(--accent)] flex items-center justify-between transition-all" data-cursor="GITHUB">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="p-2 rounded-xl bg-[var(--accent)] text-[var(--accent-contrast)] shrink-0">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="text-[11px] font-mono muted-text">GitHub</div>
+                <div class="text-xs sm:text-sm font-semibold truncate">github.com/mrx47024-arch</div>
+              </div>
+            </div>
+            <svg class="w-4 h-4 muted-text shrink-0 ml-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+        <button type="button" data-open-cv class="relative z-10 w-full accent-btn py-3.5 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 magnetic-btn" data-cursor="PDF CV">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span>View &amp; Download Curriculum Vitae (PDF)</span>
+        </button>
+      </div>
+
+      <div class="lg:col-span-7 bento-card rounded-3xl p-7 sm:p-8 space-y-5 reveal stagger-2">
+        <div class="relative z-10">
+          <span class="font-mono text-xs accent-text uppercase tracking-widest font-semibold">Direct Inbox Delivery</span>
+          <h3 class="font-display text-xl sm:text-2xl font-bold mt-1">Send Me a Message</h3>
+          <p class="text-xs sm:text-sm muted-text mt-1">Messages are routed directly to <span class="font-mono text-[var(--text-primary)]">pirasanth.rameshkumar@gmail.com</span>.</p>
+        </div>
+
+        <form id="contact-form" class="space-y-4 relative z-10">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="sender-name" class="block text-xs font-mono uppercase tracking-wider muted-text mb-1.5">Your Name</label>
+              <input id="sender-name" name="name" type="text" required placeholder="e.g. Recruiter / Collaborator" class="w-full px-4 py-3 rounded-2xl subtle-surface text-sm focus:outline-none focus:border-[var(--accent)]" />
+            </div>
+            <div>
+              <label for="sender-email" class="block text-xs font-mono uppercase tracking-wider muted-text mb-1.5">Your Email</label>
+              <input id="sender-email" name="email" type="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-2xl subtle-surface text-sm focus:outline-none focus:border-[var(--accent)]" />
+            </div>
+          </div>
+          <div>
+            <label for="sender-subject" class="block text-xs font-mono uppercase tracking-wider muted-text mb-1.5">Subject</label>
+            <input id="sender-subject" name="_subject" type="text" required placeholder="Internship Opportunity / Project Inquiry" class="w-full px-4 py-3 rounded-2xl subtle-surface text-sm focus:outline-none focus:border-[var(--accent)]" />
+          </div>
+          <div>
+            <label for="sender-message" class="block text-xs font-mono uppercase tracking-wider muted-text mb-1.5">Message</label>
+            <textarea id="sender-message" name="message" rows="4" required placeholder="Write your message here..." class="w-full px-4 py-3 rounded-2xl subtle-surface text-sm focus:outline-none focus:border-[var(--accent)] resize-none"></textarea>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="submit" id="send-msg-btn" class="accent-btn px-6 py-3 rounded-2xl text-sm font-semibold inline-flex items-center gap-2 magnetic-btn" data-cursor="SEND">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+              <span>Send Message</span>
+            </button>
+            <button type="button" id="mail-fallback-btn" class="px-4 py-3 rounded-2xl subtle-surface hover:border-[var(--accent)] text-xs font-semibold transition-all" data-cursor="GMAIL WEB">Open in Gmail Web</button>
+          </div>
+          <div id="form-feedback" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm font-medium"></div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[var(--border-color)] py-8 relative z-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs muted-text">
+      <div>© <span id="year"></span> <strong class="text-[var(--text-primary)]">Pirasanth Rameshkumar</strong> • Jaffna, Sri Lanka.</div>
+      <div class="flex items-center gap-4">
+        <a href="https://github.com/mrx47024-arch" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] transition-colors" data-cursor="GITHUB">GitHub</a>
+        <a href="https://www.linkedin.com/in/pirasanth-rameskumar-3b3250365" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] transition-colors" data-cursor="LINKEDIN">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Case Study Modal -->
+  <div id="case-study-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div id="case-study-panel" class="bento-card rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-5 max-h-[88vh] overflow-y-auto shadow-2xl">
+      <div class="flex items-start justify-between gap-4 border-b border-[var(--border-color)] pb-4 relative z-10">
+        <div>
+          <span id="cs-badge" class="font-mono text-xs accent-text uppercase tracking-widest font-semibold">Case Study</span>
+          <h3 id="cs-title" class="font-display text-xl sm:text-2xl font-bold mt-1">Project Title</h3>
+        </div>
+        <button type="button" id="close-cs-btn" class="p-2 rounded-xl subtle-surface hover:border-[var(--accent)]" aria-label="Close modal">✕</button>
+      </div>
+      <div id="cs-body" class="space-y-4 text-sm muted-text leading-relaxed relative z-10"></div>
+    </div>
+  </div>
+
+  <!-- A4 Printable CV Modal -->
+  <div id="cv-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div id="cv-panel" class="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div id="cv-modal-header" class="px-6 py-4 border-b border-[var(--border-color)] flex items-center justify-between gap-3">
+        <div class="font-display font-bold text-base">Curriculum Vitae — Pirasanth Rameshkumar</div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="print-cv-btn" class="accent-btn px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span>Download / Print PDF</span>
+          </button>
+          <button type="button" id="close-cv-btn" class="p-2 rounded-xl subtle-surface hover:border-[var(--accent)] text-xs font-bold" aria-label="Close CV modal">✕</button>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 overflow-y-auto bg-white text-zinc-900" id="cv-printable">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-zinc-900 pb-5">
+          <div class="flex items-center gap-4">
+            <img src="./assets/profile.png" onerror="this.style.display='none'" alt="Pirasanth Rameshkumar" class="w-16 h-16 rounded-full object-cover object-top border-2 border-zinc-900" />
+            <div>
+              <h1 class="font-display text-2xl font-extrabold tracking-tight text-zinc-900">PIRASANTH RAMESHKUMAR</h1>
+              <p class="text-sm font-semibold text-zinc-700">BICT Honours Undergraduate • System Analyst &amp; Frontend Developer</p>
+              <p class="text-xs text-zinc-600 mt-0.5">Jaffna, Sri Lanka</p>
+            </div>
+          </div>
+          <div class="text-xs text-zinc-700 space-y-1 sm:text-right font-mono">
+            <div>pirasanth.rameshkumar@gmail.com</div>
+            <div>github.com/mrx47024-arch</div>
+            <div>linkedin.com/in/pirasanth-rameskumar-3b3250365</div>
+          </div>
+        </div>
+
+        <div class="mt-5 space-y-5 text-xs sm:text-sm leading-relaxed">
+          <div>
+            <h2 class="font-display font-bold text-xs uppercase tracking-widest text-zinc-900 border-b border-zinc-300 pb-1 mb-2">Professional Summary</h2>
+            <p class="text-zinc-700">
+              Detail-oriented BICT Honours undergraduate at the University of Vavuniya with hands-on proficiency in System Analysis &amp; Design (UML modelling, requirements specification, wireframing), responsive web engineering (HTML5, Tailwind CSS, JavaScript), and hardware prototyping. Seeking an internship to build reliable, user-centered software systems.
+            </p>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-xs uppercase tracking-widest text-zinc-900 border-b border-zinc-300 pb-1 mb-2">Education</h2>
+            <div class="space-y-2">
+              <div class="flex justify-between gap-4">
+                <div>
+                  <strong class="text-zinc-900">University of Vavuniya</strong> — Faculty of Technological Studies, BICT Honours Undergraduate
+                  <div class="text-xs text-zinc-600">Core Focus: System Analysis &amp; Design, Web Technologies, Database Systems, Object-Oriented Programming</div>
+                </div>
+                <span class="font-mono text-xs text-zinc-600 shrink-0">Present</span>
+              </div>
+              <div class="flex justify-between gap-4">
+                <div>
+                  <strong class="text-zinc-900">Jaffna Central College</strong> — G.C.E. Advanced Level
+                  <div class="text-xs text-zinc-600">Jaffna, Sri Lanka</div>
+                </div>
+                <span class="font-mono text-xs text-zinc-600 shrink-0">Completed</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-xs uppercase tracking-widest text-zinc-900 border-b border-zinc-300 pb-1 mb-2">Key Projects</h2>
+            <ul class="list-disc pl-5 space-y-1.5 text-zinc-700">
+              <li><strong>Intern Matching System (C# &amp; Database):</strong> Built a three-dashboard role-based platform (Student, Employer, University Administrator) enabling automated GPA-range, degree, skill, and certified-language filtering so admins forward eligible students directly to employers. <em>(Demonstration video archived.)</em></li>
+              <li><strong>UniCycle — Campus Smart Bike-Sharing App (Figma Wireframe):</strong> Designed an end-to-end mobile UI/UX prototype solving long campus commute distances using QR-code bike unlocking at the main entrance and designated parking-zone <em>End Ride</em> completion.</li>
+              <li><strong>Automated Waste Segregation System (Exhibition Prototype):</strong> Co-developed a sensor-based smart bin prototype using Arduino/C++, IR sensor, metal detector, and wet-waste moisture sensor with dual servo motors to automatically sort paper, wet waste, and metal tin cans into three separate bins.</li>
+            </ul>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <h2 class="font-display font-bold text-xs uppercase tracking-widest text-zinc-900 border-b border-zinc-300 pb-1 mb-2">Technical Skills</h2>
+              <p class="text-zinc-700 text-xs">System Analysis &amp; Design, UML (Use-Case, Activity, ERD), HTML5, CSS3, Tailwind CSS, JavaScript (ES6+), C#, SQL, Git &amp; GitHub, Figma Wireframing, Arduino/C++.</p>
+            </div>
+            <div>
+              <h2 class="font-display font-bold text-xs uppercase tracking-widest text-zinc-900 border-b border-zinc-300 pb-1 mb-2">Soft Skills &amp; Leadership</h2>
+              <p class="text-zinc-700 text-xs">Structured Problem Solving, Technical Report Writing, Stakeholder Analysis, Agile Teamwork, Former Senior Prefect (Jaffna Central College).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Message Status Popup Modal -->
+  <div id="msg-popup-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div id="msg-popup-panel" class="bento-card rounded-3xl max-w-sm w-full p-7 text-center space-y-4 shadow-2xl border border-[var(--border-strong)]">
+      <div id="msg-popup-icon" class="w-14 h-14 mx-auto rounded-full flex items-center justify-center bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <div class="space-y-1.5 relative z-10">
+        <h3 id="msg-popup-title" class="font-display text-xl font-bold">Message Sent!</h3>
+        <p id="msg-popup-text" class="text-xs sm:text-sm muted-text leading-relaxed">Your message has been delivered successfully.</p>
+      </div>
+      <div class="flex flex-col gap-2 pt-2 relative z-10">
+        <button type="button" id="msg-popup-webmail-btn" class="hidden w-full accent-btn py-2.5 rounded-2xl text-xs font-semibold">Open in Gmail Web</button>
+        <button type="button" id="msg-popup-close-btn" class="w-full py-2.5 rounded-2xl subtle-surface hover:border-[var(--accent)] text-xs font-semibold transition-all">OK, Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const htmlEl = document.documentElement;
+
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      const clockEl = document.getElementById('sl-clock');
+      function updateSLClock() {
+        if (!clockEl) return;
+        try {
+          clockEl.textContent = new Date().toLocaleTimeString('en-US', {
+            timeZone: 'Asia/Colombo', hour: '2-digit', minute: '2-digit', hour12: true
+          }) + ' SLST';
+        } catch (err) {
+          clockEl.textContent = 'SLST';
+        }
+      }
+      updateSLClock();
+      setInterval(updateSLClock, 15000);
+
+      // Typewriter
+      const roles = [
+        'System Analyst & Software Developer',
+        'BICT Undergraduate @ University of Vavuniya',
+        'UML & Requirements Architect',
+        'Frontend UI/UX Builder'
+      ];
+      let roleIdx = 0, charIdx = 0, isDeleting = false;
+      const typeTarget = document.getElementById('typewriter-text');
+      function runTypewriter() {
+        if (!typeTarget || prefersReducedMotion) return;
+        const current = roles[roleIdx];
+        typeTarget.textContent = isDeleting ? current.substring(0, charIdx--) : current.substring(0, charIdx++);
+        let delay = isDeleting ? 34 : 62;
+        if (!isDeleting && charIdx === current.length + 1) { isDeleting = true; delay = 1900; }
+        else if (isDeleting && charIdx === 0) { isDeleting = false; roleIdx = (roleIdx + 1) % roles.length; delay = 360; }
+        setTimeout(runTypewriter, delay);
+      }
+      runTypewriter();
+
+      // Theme Toggle
+      const themeToggle = document.getElementById('theme-toggle');
+      const sunIcon = document.getElementById('sun-icon');
+      const moonIcon = document.getElementById('moon-icon');
+      function syncThemeIcons() {
+        const isDark = htmlEl.classList.contains('dark');
+        if (sunIcon) sunIcon.classList.toggle('hidden', !isDark);
+        if (moonIcon) moonIcon.classList.toggle('hidden', isDark);
+      }
+      syncThemeIcons();
+      if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+          htmlEl.classList.toggle('dark');
+          syncThemeIcons();
+        });
+      }
+
+      // Spotlight tracking
+      window.addEventListener('mousemove', (e) => {
+        document.documentElement.style.setProperty('--spot-x', e.clientX + 'px');
+        document.documentElement.style.setProperty('--spot-y', e.clientY + 'px');
+      }, { passive: true });
+
+      // Magnetic Buttons
+      if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
+        document.querySelectorAll('.magnetic-btn').forEach((btn) => {
+          btn.addEventListener('mousemove', (e) => {
+            const rect = btn.getBoundingClientRect();
+            const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.18;
+            const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.18;
+            btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+          });
+          btn.addEventListener('mouseleave', () => {
+            btn.style.transform = 'translate(0px, 0px)';
+          });
+        });
+      }
+
+      // Animated Stat Counters
+      if (!prefersReducedMotion) {
+        document.querySelectorAll('.counter').forEach((el) => {
+          const target = parseInt(el.dataset.target || '0', 10);
+          const prefix = el.dataset.prefix || '';
+          const suffix = el.dataset.suffix || '';
+          let start = 0;
+          const duration = 900;
+          const startTime = performance.now();
+          function step(now) {
+            const progress = Math.min((now - startTime) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const val = Math.round(eased * target);
+            el.textContent = prefix + val + suffix;
+            if (progress < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+      }
+
+      // Sliding Nav Pill
+      const pillContainer = document.getElementById('nav-pill-container');
+      const slidingPill = document.getElementById('nav-sliding-pill');
+      const navItems = Array.from(document.querySelectorAll('.nav-item'));
+      let activeSectionId = 'about';
+      function movePillTo(el) {
+        if (!el || !slidingPill || !pillContainer) return;
+        const cRect = pillContainer.getBoundingClientRect();
+        const eRect = el.getBoundingClientRect();
+        slidingPill.style.width = eRect.width + 'px';
+        slidingPill.style.transform = 'translateX(' + (eRect.left - cRect.left - 4) + 'px)';
+        slidingPill.style.opacity = '1';
+      }
+      navItems.forEach((item) => item.addEventListener('mouseenter', () => movePillTo(item)));
+      if (pillContainer) {
+        pillContainer.addEventListener('mouseleave', () => {
+          const activeLink = navItems.find((n) => n.dataset.section === activeSectionId);
+          if (activeLink) movePillTo(activeLink);
+          else if (slidingPill) slidingPill.style.opacity = '0';
+        });
+      }
+
+      // Scroll Progress + Blur-to-Focus Reveal + Skill Bars
+      const progressBar = document.getElementById('scroll-progress');
+      const revealEls = document.querySelectorAll('.reveal');
+      const skillFills = document.querySelectorAll('.skill-fill');
+      const trackedSections = ['about', 'education', 'skills', 'projects', 'experience', 'contact'];
+      function handleScroll() {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        if (progressBar) progressBar.style.width = (docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0) + '%';
+        revealEls.forEach((el) => { if (el.getBoundingClientRect().top < window.innerHeight - 40) el.classList.add('active'); });
+        skillFills.forEach((bar) => { if (bar.getBoundingClientRect().top < window.innerHeight - 30) bar.style.width = bar.dataset.width || '0%'; });
+        let current = activeSectionId;
+        for (const id of trackedSections) {
+          const sec = document.getElementById(id);
+          if (sec && sec.getBoundingClientRect().top <= 180) current = id;
+        }
+        if (current !== activeSectionId) {
+          activeSectionId = current;
+          navItems.forEach((n) => n.classList.toggle('active', n.dataset.section === activeSectionId));
+          const activeLink = navItems.find((n) => n.dataset.section === activeSectionId);
+          if (activeLink) movePillTo(activeLink);
+        }
+      }
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      window.addEventListener('resize', () => {
+        const activeLink = navItems.find((n) => n.dataset.section === activeSectionId);
+        if (activeLink) movePillTo(activeLink);
+      });
+      handleScroll();
+
+      // 3D Bento Tilt + Card Spotlight
+      if (!prefersReducedMotion) {
+        document.querySelectorAll('.bento-card').forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mouse-x', x + 'px');
+            card.style.setProperty('--mouse-y', y + 'px');
+            const rx = ((y / rect.height) - 0.5) * -3.5;
+            const ry = ((x / rect.width) - 0.5) * 3.5;
+            card.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
+          });
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+          });
+        });
+      }
+
+      // Custom Cursor
+      if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
+        const dot = document.getElementById('cursor-dot');
+        const ring = document.getElementById('cursor-ring');
+        const label = document.getElementById('cursor-label');
+        if (dot && ring && label) {
+          let mx = window.innerWidth / 2, my = window.innerHeight / 2, rx = mx, ry = my;
+          window.addEventListener('mousemove', (e) => {
+            mx = e.clientX; my = e.clientY;
+            dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+            label.style.left = mx + 'px'; label.style.top = my + 'px';
+          });
+          (function animateCursor() {
+            rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+            ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+            requestAnimationFrame(animateCursor);
+          })();
+          document.querySelectorAll('a, button, [data-cursor]').forEach((el) => {
+            el.addEventListener('mouseenter', () => {
+              ring.classList.add('hovered');
+              const t = el.getAttribute('data-cursor');
+              if (t) { label.textContent = t; label.classList.add('visible'); }
+            });
+            el.addEventListener('mouseleave', () => {
+              ring.classList.remove('hovered');
+              label.classList.remove('visible');
+            });
+          });
+          window.addEventListener('click', (e) => {
+            const ripple = document.createElement('div');
+            ripple.className = 'click-ripple';
+            ripple.style.left = e.clientX + 'px';
+            ripple.style.top = e.clientY + 'px';
+            document.body.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+          });
+        }
+      }
+
+      // Smooth Project Filters
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const projectCards = document.querySelectorAll('.project-card');
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const category = btn.getAttribute('data-filter') || 'all';
+          filterButtons.forEach((b) => { b.classList.remove('accent-btn'); b.classList.add('subtle-surface'); });
+          btn.classList.remove('subtle-surface'); btn.classList.add('accent-btn');
+          projectCards.forEach((card) => {
+            const match = (category === 'all' || card.dataset.category === category);
+            if (match) {
+              card.style.display = 'flex';
+              requestAnimationFrame(() => card.classList.remove('filtering-out'));
+            } else {
+              card.classList.add('filtering-out');
+              setTimeout(() => {
+                if (card.classList.contains('filtering-out')) card.style.display = 'none';
+              }, 260);
+            }
+          });
+        });
+      });
+
+      // Case Studies (3 Projects Only)
+      const caseStudies = [
+        {
+          badge: 'C# & Database • 3-Role Platform',
+          title: 'Intern Matching System — Student, Employer & Admin',
+          html:
+            '<div class="rounded-2xl overflow-hidden border border-[var(--border-color)] bg-black/40 mb-4">' +
+              '<video controls playsinline preload="metadata" class="w-full max-h-[340px] object-contain bg-black">' +
+                '<source src="./assets/intern-matching-demo.mp4" type="video/mp4" />' +
+                'Your browser does not support the video tag.' +
+              '</video>' +
+              '<div class="px-3.5 py-2 text-[11px] font-mono muted-text flex items-center justify-between border-t border-[var(--border-color)]">' +
+                '<span>Archived Demonstration Video (Source lost in deletion)</span>' +
+                '<span class="accent-text">Student &bull; Employer &bull; Admin</span>' +
+              '</div>' +
+            '</div>' +
+            '<p><strong class="text-[var(--text-primary)]">1. Problem Statement:</strong> University students traditionally have to submit CVs individually to many employers without knowing whether they meet each company&rsquo;s GPA range, degree, or skill requirements—leading to wasted effort and mismatches.</p>' +
+            '<p><strong class="text-[var(--text-primary)]">2. Three-Dashboard Architecture:</strong></p>' +
+            '<ul class="list-disc pl-5 space-y-1">' +
+              '<li><strong class="text-[var(--text-primary)]">Student Dashboard:</strong> Students register their degree, GPA, technical skills, and certified languages in one central profile.</li>' +
+              '<li><strong class="text-[var(--text-primary)]">Employer Dashboard:</strong> Companies post internship requirements including required degree, minimum/maximum GPA ranges, skills, and language criteria.</li>' +
+              '<li><strong class="text-[var(--text-primary)]">University Administrator Dashboard:</strong> Admins run automated eligibility filters against the relational database to shortlist qualified students and forward only matching candidates to employers.</li>' +
+            '</ul>' +
+            '<p class="text-xs italic muted-text pt-1">Note: Original C# source files were lost during a local file deletion; this archived walkthrough video preserves the working demonstration.</p>'
+        },
+        {
+          badge: 'Figma Wireframe & Campus Mobility UX',
+          title: 'UniCycle — Campus Smart Bike-Sharing App',
+          html:
+            '<div class="rounded-2xl overflow-hidden border border-[var(--border-color)] bg-black/40 mb-4">' +
+              '<video controls playsinline preload="metadata" class="w-full max-h-[340px] object-contain bg-black">' +
+                '<source src="./assets/unicycle-demo.mp4" type="video/mp4" />' +
+                'Your browser does not support the video tag.' +
+              '</video>' +
+              '<div class="px-3.5 py-2 text-[11px] font-mono muted-text flex items-center justify-between border-t border-[var(--border-color)]">' +
+                '<span>Interactive Wireframe Prototype Demo</span>' +
+                '<span class="accent-text">QR Unlock &rarr; Ride &rarr; End Ride</span>' +
+              '</div>' +
+            '</div>' +
+            '<p><strong class="text-[var(--text-primary)]">1. Problem Statement:</strong> Faculties across the university campus are located at long distances from one another, making daily walking between the main entrance and lecture halls time-consuming and tiring for students.</p>' +
+            '<p><strong class="text-[var(--text-primary)]">2. Proposed Solution:</strong> Deploy trackable campus bicycles parked at the main entrance. Students open the UniCycle app, scan the QR code attached to an available parked cycle to unlock it, ride to their faculty, and simply park at the nearest designated student parking zone before tapping <strong>End Ride</strong> to finish.</p>' +
+            '<p><strong class="text-[var(--text-primary)]">3. Design &amp; Prototyping Scope:</strong> Created the end-to-end user flow and clickable Figma wireframe covering app onboarding, QR scanner access, active ride tracking, and the End Ride parking confirmation screen.</p>'
+        },
+        {
+          badge: 'Hardware Prototype • Exhibition Project',
+          title: 'Automated Waste Segregation System',
+          html:
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">' +
+              '<figure class="rounded-2xl overflow-hidden border border-[var(--border-color)] bg-black/30 sm:col-span-2">' +
+                '<img src="./assets/waste-segregation-prototype.jpg" alt="Automated Waste Segregation System Hardware Prototype" class="w-full max-h-[280px] object-cover" />' +
+                '<figcaption class="px-3 py-1.5 text-[11px] font-mono muted-text border-t border-[var(--border-color)]">Working Prototype — IR Sensor, Metal Detector, Wet-Waste Sensor &amp; 3-Bin Servo Base</figcaption>' +
+              '</figure>' +
+              '<figure class="rounded-2xl overflow-hidden border border-[var(--border-color)] bg-black/30">' +
+                '<img src="./assets/waste-segregation-team-exhibition.jpg" alt="Project team presenting at the university exhibition" class="w-full h-44 object-cover object-top" />' +
+                '<figcaption class="px-3 py-1.5 text-[11px] font-mono muted-text border-t border-[var(--border-color)]">Exhibition Presentation Team</figcaption>' +
+              '</figure>' +
+              '<figure class="rounded-2xl overflow-hidden border border-[var(--border-color)] bg-black/30">' +
+                '<img src="./assets/waste-segregation-team-outdoor.jpg" alt="Team members holding the waste segregation prototype outdoors" class="w-full h-44 object-cover object-top" />' +
+                '<figcaption class="px-3 py-1.5 text-[11px] font-mono muted-text border-t border-[var(--border-color)]">Campus Prototype Showcase</figcaption>' +
+              '</figure>' +
+            '</div>' +
+            '<p><strong class="text-[var(--text-primary)]">1. Problem Statement:</strong> In university canteens and public spaces, paper, wet waste, and metal tin cans are frequently thrown together without separation, making recycling and waste management difficult.</p>' +
+            '<p><strong class="text-[var(--text-primary)]">2. Sensor &amp; Mechanical Workflow:</strong></p>' +
+            '<ul class="list-disc pl-5 space-y-1">' +
+              '<li><strong class="text-[var(--text-primary)]">Detection Stage:</strong> An <strong>IR sensor</strong> detects waste placed on the top chute, triggering the <strong>metal detector</strong> (inductive proximity sensor) and <strong>wet-waste moisture sensor</strong> to classify the item as Metal, Wet Waste, or Paper/Dry.</li>' +
+              '<li><strong class="text-[var(--text-primary)]">Sorting Stage:</strong> A bottom <strong>servo motor</strong> rotates the corresponding bin out of three separate compartments directly under the chute.</li>' +
+              '<li><strong class="text-[var(--text-primary)]">Drop Stage:</strong> An upper <strong>servo motor</strong> opens the trapdoor flap so the waste drops cleanly into the right bin, then resets for the next item.</li>' +
+            '</ul>' +
+            '<p class="text-xs italic muted-text pt-1">Built collaboratively as a university exhibition prototype using Arduino/C++, sensors, breadboard prototyping, and dual-servo control.</p>'
+        }
+      ];
+
+      const csModal = document.getElementById('case-study-modal');
+      const csPanel = document.getElementById('case-study-panel');
+      const csBadge = document.getElementById('cs-badge');
+      const csTitle = document.getElementById('cs-title');
+      const csBody = document.getElementById('cs-body');
+      const closeCsBtn = document.getElementById('close-cs-btn');
+      document.querySelectorAll('[data-case-study]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cs = caseStudies[Number(btn.getAttribute('data-case-study'))];
+          if (!cs || !csModal) return;
+          csBadge.textContent = cs.badge;
+          csTitle.textContent = cs.title;
+          csBody.innerHTML = cs.html;
+          csModal.classList.remove('hidden');
+          csModal.classList.add('flex');
+          if (csPanel) { csPanel.classList.remove('modal-panel-animate'); void csPanel.offsetWidth; csPanel.classList.add('modal-panel-animate'); }
+        });
+      });
+      function closeCaseStudy() { if (csModal) { csModal.classList.add('hidden'); csModal.classList.remove('flex'); } }
+      if (closeCsBtn) closeCsBtn.addEventListener('click', closeCaseStudy);
+      if (csModal) csModal.addEventListener('click', (e) => { if (e.target === csModal) closeCaseStudy(); });
+
+      const cvModal = document.getElementById('cv-modal');
+      const cvPanel = document.getElementById('cv-panel');
+      const closeCvBtn = document.getElementById('close-cv-btn');
+      const printCvBtn = document.getElementById('print-cv-btn');
+      function openCVModal() {
+        if (!cvModal) return;
+        cvModal.classList.remove('hidden');
+        cvModal.classList.add('flex');
+        if (cvPanel) { cvPanel.classList.remove('modal-panel-animate'); void cvPanel.offsetWidth; cvPanel.classList.add('modal-panel-animate'); }
+      }
+      function closeCVModal() { if (cvModal) { cvModal.classList.add('hidden'); cvModal.classList.remove('flex'); } }
+      document.querySelectorAll('[data-open-cv]').forEach((btn) => btn.addEventListener('click', openCVModal));
+      if (closeCvBtn) closeCvBtn.addEventListener('click', closeCVModal);
+      if (printCvBtn) printCvBtn.addEventListener('click', () => window.print());
+      if (cvModal) cvModal.addEventListener('click', (e) => { if (e.target === cvModal) closeCVModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeCaseStudy(); closeCVModal(); } });
+
+      // Copy Email
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', () => {
+          const tempInput = document.createElement('input');
+          tempInput.value = 'pirasanth.rameshkumar@gmail.com';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try { document.execCommand('copy'); } catch (err) {}
+          tempInput.remove();
+          copyEmailBtn.textContent = 'Copied!';
+          setTimeout(() => { copyEmailBtn.textContent = 'Copy'; }, 2000);
+        });
+      }
+
+      // Contact Form & Popup Modal (Always uses Web Browser Gmail, never desktop app)
+      const contactForm = document.getElementById('contact-form');
+      const feedbackEl = document.getElementById('form-feedback');
+      const sendBtn = document.getElementById('send-msg-btn');
+      const mailFallbackBtn = document.getElementById('mail-fallback-btn');
+
+      const msgPopupModal = document.getElementById('msg-popup-modal');
+      const msgPopupPanel = document.getElementById('msg-popup-panel');
+      const msgPopupIcon = document.getElementById('msg-popup-icon');
+      const msgPopupTitle = document.getElementById('msg-popup-title');
+      const msgPopupText = document.getElementById('msg-popup-text');
+      const msgPopupWebmailBtn = document.getElementById('msg-popup-webmail-btn');
+      const msgPopupCloseBtn = document.getElementById('msg-popup-close-btn');
+
+      function buildGmailWebUrl() {
+        const name = (document.getElementById('sender-name')?.value || '').trim();
+        const email = (document.getElementById('sender-email')?.value || '').trim();
+        const subjectVal = (document.getElementById('sender-subject')?.value || 'Portfolio Inquiry').trim();
+        const messageVal = (document.getElementById('sender-message')?.value || '').trim();
+        const bodyParts = [];
+        if (messageVal) bodyParts.push(messageVal);
+        if (name || email) {
+          bodyParts.push(`\nFrom: ${name}${email ? ' (' + email + ')' : ''}`);
+        }
+        const subject = encodeURIComponent(subjectVal);
+        const body = encodeURIComponent(bodyParts.join('\n'));
+        return `https://mail.google.com/mail/?view=cm&fs=1&to=pirasanth.rameshkumar@gmail.com&su=${subject}&body=${body}`;
+      }
+
+      function showMsgPopup({ success, title, text, webmailUrl }) {
+        if (!msgPopupModal) return;
+        msgPopupTitle.textContent = title;
+        msgPopupText.textContent = text;
+        if (success) {
+          msgPopupIcon.className = 'w-14 h-14 mx-auto rounded-full flex items-center justify-center bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+          msgPopupIcon.innerHTML = '<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>';
+        } else {
+          msgPopupIcon.className = 'w-14 h-14 mx-auto rounded-full flex items-center justify-center bg-violet-500/15 text-violet-300 border border-violet-500/30';
+          msgPopupIcon.innerHTML = '<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>';
+        }
+        if (webmailUrl) {
+          msgPopupWebmailBtn.classList.remove('hidden');
+          msgPopupWebmailBtn.onclick = () => {
+            window.open(webmailUrl, '_blank', 'noopener,noreferrer');
+            closeMsgPopup();
+          };
+        } else {
+          msgPopupWebmailBtn.classList.add('hidden');
+          msgPopupWebmailBtn.onclick = null;
+        }
+        msgPopupModal.classList.remove('hidden');
+        msgPopupModal.classList.add('flex');
+        if (msgPopupPanel) {
+          msgPopupPanel.classList.remove('modal-panel-animate');
+          void msgPopupPanel.offsetWidth;
+          msgPopupPanel.classList.add('modal-panel-animate');
+        }
+      }
+
+      function closeMsgPopup() {
+        if (msgPopupModal) {
+          msgPopupModal.classList.add('hidden');
+          msgPopupModal.classList.remove('flex');
+        }
+      }
+      if (msgPopupCloseBtn) msgPopupCloseBtn.addEventListener('click', closeMsgPopup);
+      if (msgPopupModal) msgPopupModal.addEventListener('click', (e) => { if (e.target === msgPopupModal) closeMsgPopup(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMsgPopup(); });
+
+      if (contactForm && feedbackEl && sendBtn) {
+        contactForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const name = document.getElementById('sender-name').value.trim();
+          const email = document.getElementById('sender-email').value.trim();
+          const subject = document.getElementById('sender-subject').value.trim();
+          const message = document.getElementById('sender-message').value.trim();
+          const webmailUrl = buildGmailWebUrl();
+          const btnLabel = sendBtn.querySelector('span');
+          sendBtn.disabled = true;
+          if (btnLabel) btnLabel.textContent = 'Sending...';
+          feedbackEl.classList.add('hidden');
+          try {
+            const res = await fetch('https://formsubmit.co/ajax/pirasanth.rameshkumar@gmail.com', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({ name, email, _subject: subject, message, _template: 'table' })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || (data && data.success === 'false')) {
+              throw new Error(data.message || 'Relay unavailable');
+            }
+            feedbackEl.textContent = 'Message sent successfully to pirasanth.rameshkumar@gmail.com! Thank you for reaching out.';
+            feedbackEl.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+            feedbackEl.classList.remove('hidden');
+            showMsgPopup({
+              success: true,
+              title: 'Message Sent Successfully!',
+              text: 'Your message has been delivered to pirasanth.rameshkumar@gmail.com. Thank you for reaching out!'
+            });
+            contactForm.reset();
+          } catch (err) {
+            feedbackEl.innerHTML = 'Direct web relay unavailable right now — click <strong>Open in Gmail Web</strong> to send directly from your browser.';
+            feedbackEl.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-medium bg-violet-500/15 text-violet-300 border border-violet-500/30';
+            feedbackEl.classList.remove('hidden');
+            showMsgPopup({
+              success: false,
+              title: 'Send via Gmail Web',
+              text: 'Direct form delivery is temporarily unavailable. Click below to send your pre-filled message straight through Gmail in your browser.',
+              webmailUrl
+            });
+          } finally {
+            sendBtn.disabled = false;
+            if (btnLabel) btnLabel.textContent = 'Send Message';
+          }
+        });
+      }
+      if (mailFallbackBtn) {
+        mailFallbackBtn.addEventListener('click', () => {
+          const webmailUrl = buildGmailWebUrl();
+          window.open(webmailUrl, '_blank', 'noopener,noreferrer');
+          showMsgPopup({
+            success: true,
+            title: 'Gmail Web Opened!',
+            text: 'A new browser tab has opened to Gmail with your message pre-filled. Just click Send there to complete it.'
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
